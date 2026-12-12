@@ -514,7 +514,7 @@ namespace Microsoft.Xna.Framework
 				}
 
 				/* Draw needs to know the total elapsed time
-				 * that occured for the fixed length updates.
+				 * that occurred for the fixed length updates.
 				 */
 				gameTime.ElapsedGameTime = TimeSpan.FromTicks(TargetElapsedTime.Ticks * stepCount);
 			}
