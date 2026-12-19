@@ -25,6 +25,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.depthBufferEnable = (byte) (value ? 1 : 0);
 			}
 		}
@@ -37,6 +38,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.depthBufferWriteEnable = (byte) (value ? 1 : 0);
 			}
 		}
@@ -49,6 +51,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.ccwStencilDepthBufferFail = value;
 			}
 		}
@@ -61,6 +64,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.ccwStencilFail = value;
 			}
 		}
@@ -73,6 +77,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.ccwStencilFunction = value;
 			}
 		}
@@ -85,6 +90,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.ccwStencilPass = value;
 			}
 		}
@@ -97,6 +103,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.depthBufferFunction = value;
 			}
 		}
@@ -109,6 +116,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.referenceStencil = value;
 			}
 		}
@@ -121,6 +129,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilDepthBufferFail = value;
 			}
 		}
@@ -133,6 +142,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilEnable = (byte) (value ? 1 : 0);
 			}
 		}
@@ -145,6 +155,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilFail = value;
 			}
 		}
@@ -157,6 +168,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilFunction = value;
 			}
 		}
@@ -169,6 +181,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilMask = value;
 			}
 		}
@@ -181,6 +194,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilPass = value;
 			}
 		}
@@ -193,6 +207,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.stencilWriteMask = value;
 			}
 		}
@@ -205,6 +220,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			}
 			set
 			{
+				CheckMutable();
 				state.twoSidedStencilMode = (byte) (value ? 1 : 0);
 			}
 		}
@@ -283,6 +299,13 @@ namespace Microsoft.Xna.Framework.Graphics
 			DepthBufferWriteEnable = depthBufferWriteEnable;
 		}
 
+		#endregion
+
+		#region Private Methods
+		private void CheckMutable() {
+			if (graphicsDevice != null)
+				throw new InvalidOperationException ("DepthStencilState cannot be modified after it's attached to a GraphicsDevice");
+		}
 		#endregion
 	}
 }
