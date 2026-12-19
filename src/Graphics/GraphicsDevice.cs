@@ -168,6 +168,7 @@ namespace Microsoft.Xna.Framework.Graphics
 				}
 				value.graphicsDevice = this;
 				nextDepthStencil = value;
+				nextReferenceStencil = value.ReferenceStencil;
 			}
 		}
 
@@ -313,7 +314,7 @@ namespace Microsoft.Xna.Framework.Graphics
 		{
 			get
 			{
-				return FNA3D.FNA3D_GetReferenceStencil(GLDevice);
+				return nextReferenceStencil;
 			}
 			set
 			{
@@ -321,11 +322,7 @@ namespace Microsoft.Xna.Framework.Graphics
 				{
 					throw new ObjectDisposedException(GetType().Name);
 				}
-				/* FIXME: Does this affect the value found in
-				 * DepthStencilState?
-				 * -flibit
-				 */
-				FNA3D.FNA3D_SetReferenceStencil(GLDevice, value);
+				nextReferenceStencil = value;
 			}
 		}
 
@@ -377,6 +374,8 @@ namespace Microsoft.Xna.Framework.Graphics
 		private BlendState nextBlend;
 		private DepthStencilState currentDepthStencil;
 		private DepthStencilState nextDepthStencil;
+		private int currentReferenceStencil;
+		private int nextReferenceStencil;
 
 		#endregion
 
@@ -2053,6 +2052,15 @@ namespace Microsoft.Xna.Framework.Graphics
 					ref nextDepthStencil.state
 				);
 				currentDepthStencil = nextDepthStencil;
+				currentReferenceStencil = nextDepthStencil.ReferenceStencil;
+			}
+			if (currentReferenceStencil != nextReferenceStencil)
+			{
+				FNA3D.FNA3D_SetReferenceStencil(
+					GLDevice,
+					nextReferenceStencil
+				);
+				currentReferenceStencil = nextReferenceStencil;
 			}
 
 			// Always update RasterizerState, as it depends on other device states

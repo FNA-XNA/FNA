@@ -389,7 +389,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			CCWStencilDepthBufferFail = oldDepthStencilState.CounterClockwiseStencilDepthBufferFail;
 			StencilMask = oldDepthStencilState.StencilMask;
 			StencilWriteMask = oldDepthStencilState.StencilWriteMask;
-			ReferenceStencil = oldDepthStencilState.ReferenceStencil;
+			ReferenceStencil = device.ReferenceStencil;
 		}
 
 		public void EndApplyDepthStencil()
