@@ -297,17 +297,21 @@ namespace Microsoft.Xna.Framework.Graphics
 
 			if (sortMode == SpriteSortMode.Immediate)
 			{
+				/*
 				if (graphicsDevice.spriteBeginCount > 0)
 				{
 					throw new InvalidOperationException("Nesting more than one SpriteBatch.Begin when using a SpriteBatch with SpriteSortMode.Immediate is not allowed.");
 				}
+				*/
 				PrepRenderState();
 				graphicsDevice.spriteImmediateBegin = true;
 			}
+			/*
 			else if (graphicsDevice.spriteImmediateBegin)
 			{
 				throw new InvalidOperationException("Nesting more than one SpriteBatch.Begin when using a SpriteBatch with SpriteSortMode.Immediate is not allowed.");
 			}
+			*/
 			graphicsDevice.spriteBeginCount++;
 		}
 
