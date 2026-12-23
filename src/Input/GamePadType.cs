@@ -53,6 +53,6 @@ namespace Microsoft.Xna.Framework.Input
 		/// <summary>
 		/// GamePad is a big button pad.
 		/// </summary>
-		BigButtonPad,
+		BigButtonPad = 768,
 	}
 }
