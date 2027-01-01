@@ -163,7 +163,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			unchecked
 			{
 				return new StateHash(
-					((ulong) funcs << 32) | ((ulong) blendsAndColorWriteChannels << 0),
+					((ulong) funcs << 32) | ((ulong) (uint) blendsAndColorWriteChannels << 0),
 					((ulong) multisampleMask << 32) | ((ulong) blendFactor.PackedValue << 0)
 				);
 			}
@@ -341,7 +341,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			{
 				return new StateHash(
 					((ulong) stencilMask << 32) | ((ulong) packedProperties << 0),
-					((ulong) referenceStencil << 32) | ((ulong) stencilWriteMask << 0)
+					((ulong) referenceStencil << 32) | ((ulong) (uint) stencilWriteMask << 0)
 				);
 			}
 		}
@@ -615,7 +615,7 @@ namespace Microsoft.Xna.Framework.Graphics
 			{
 				return new StateHash(
 					((ulong) maxAnisotropy << 32) | ((ulong) filterAndAddresses << 0),
-					(FloatToULong(mipLODBias) << 32) | ((ulong) maxMipLevel << 0)
+					(FloatToULong(mipLODBias) << 32) | ((ulong) (uint) maxMipLevel << 0)
 				);
 			}
 		}
