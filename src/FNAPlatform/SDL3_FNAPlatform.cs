@@ -2495,6 +2495,7 @@ namespace Microsoft.Xna.Framework
 			{ '+' /* FIXME: Norwegian SDL3? -flibit */,	Keys.OemPlus },
 			{ 'ø' /* FIXME: Norwegian SDL3? -flibit */,	Keys.OemSemicolon },
 			{ 'æ' /* FIXME: Norwegian SDL3? -flibit */,	Keys.OemQuotes },
+			{ 'ö' /* FIXME: German SDL3? -flibit */,	Keys.OemTilde },
 			{ (int) SDL.SDL_Keycode.SDLK_UNKNOWN,		Keys.None }
 		};
 		private static Dictionary<int, Keys> INTERNAL_scanMap = new Dictionary<int, Keys>()
